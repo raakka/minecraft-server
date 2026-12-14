@@ -1,0 +1,11 @@
+# Not ours to share: the Minecraft launcher and a local installer log
+Minecraft.tar.gz
+installer.jar.log
+
+# Mods whose licenses don't allow re-sharing them. server-pack.mrpack downloads these from Modrinth.
+mods/cc-tweaked-*.jar
+mods/create-*.jar
+mods/sliceanddice-*.jar
+mods/sophisticatedbackpacks-*.jar
+mods/sophisticatedcore-*.jar
+mods/sophisticatedstorage-*.jar

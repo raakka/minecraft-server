@@ -1,0 +1,15 @@
+# The mods: one Modrinth version ID per line (the ID pins one exact file). Text after # is a note.
+# After changing this, run scripts/build-pack.sh and commit the new pack.
+2jhB1Ii4  # CC: Tweaked 1.122.0
+UjX6dr61  # Create 6.0.10+mc1.21.1
+D6mQaFRW  # Create Slice & Dice 4.3.4
+XTVZDOol  # Farmer's Delight 1.21.1-1.3.4
+x7kQWVju  # FerriteCore 7.0.3-neoforge
+eYz2YBGT  # Jade 🔍 15.10.6+neoforge
+Eynzc0hl  # Just Enough Items (JEI) 19.76.1.484
+9ZlVvei8  # Kotlin for Forge 5.13.0
+EhHegHg5  # MezzConfig 0.7.4
+bxqTIGhS  # ModernFix 5.28.0+mc1.21.1
+vhkbiwCN  # Sophisticated Backpacks 1.21.1-3.26.27.2292
+SK3rLYCp  # Sophisticated Core 1.21.1-1.5.49.2524
+lLMzujOC  # Sophisticated Storage 1.21.1-1.6.28.2278
