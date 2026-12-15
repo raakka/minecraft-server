@@ -12,6 +12,7 @@ These 7 jars are shared here unchanged, as their licenses allow. Each belongs to
 | MezzConfig | MIT | https://github.com/mezz/MezzConfig |
 | ModernFix | LGPL-3.0 | https://github.com/embeddedt/ModernFix |
 
-The other 6 mods (Create, Create Slice & Dice, CC: Tweaked, Sophisticated Core, Backpacks and Storage)
+The other 8 mods (Create, Create Slice & Dice, CC: Tweaked, Sophisticated Core, Backpacks and Storage,
+and Xaero's Minimap and World Map)
 don't allow re-sharing, so they aren't in this repo. Download them from Modrinth with the links in the README,
 or let `server-pack.mrpack` fetch them.

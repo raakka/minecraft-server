@@ -9,3 +9,10 @@ mods/sliceanddice-*.jar
 mods/sophisticatedbackpacks-*.jar
 mods/sophisticatedcore-*.jar
 mods/sophisticatedstorage-*.jar
+mods/xaerominimap-*.jar
+mods/xaeroworldmap-*.jar
+
+# Personal Google Cloud settings
+scripts/gcp/config.env
+scripts/gcp/server-icon.png
+scripts/gcp/motd.txt

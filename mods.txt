@@ -1,4 +1,6 @@
 # The mods: one Modrinth version ID per line (the ID pins one exact file). Text after # is a note.
+# Add "client" after the ID for a mod only players need (the server skips it), or "server" for one
+# only the server needs.
 # After changing this, run scripts/build-pack.sh and commit the new pack.
 2jhB1Ii4  # CC: Tweaked 1.122.0
 UjX6dr61  # Create 6.0.10+mc1.21.1
@@ -13,3 +15,5 @@ bxqTIGhS  # ModernFix 5.28.0+mc1.21.1
 vhkbiwCN  # Sophisticated Backpacks 1.21.1-3.26.27.2292
 SK3rLYCp  # Sophisticated Core 1.21.1-1.5.49.2524
 lLMzujOC  # Sophisticated Storage 1.21.1-1.6.28.2278
+irjR7dHk client  # Xaero's Minimap neoforge-1.21.1-26.6.0
+SnQ4SoDe client  # Xaero's World Map neoforge-1.21.1-1.47.0

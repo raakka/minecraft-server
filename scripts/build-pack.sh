@@ -14,19 +14,27 @@ PACK_VERSION=$(date +%Y.%m.%d)
 API=https://api.modrinth.com/v2
 UA="minecraft-server-pack-builder"
 
-ids=$(sed 's/#.*//' mods.txt | tr -d ' \t' | grep -v '^$' | jq -R . | jq -sc .)
+# Each line of mods.txt: a version ID, then optionally "client" or "server" for a mod that only
+# runs on that side (the other side skips it). Without one, both need it.
+entries=$(sed 's/#.*//' mods.txt | awk 'NF { print $1, ($2 == "" ? "both" : $2) }')
+bad=$(awk '$2 != "both" && $2 != "client" && $2 != "server"' <<<"$entries")
+[[ -z $bad ]] || { echo "In mods.txt, the side must be client or server: $bad"; exit 1; }
+ids=$(awk '{ print $1 }' <<<"$entries" | jq -R . | jq -sc .)
+sides=$(jq -Rn '[inputs | split(" ") | { (.[0]): .[1] }] | add' <<<"$entries")
 versions=$(curl -fsS -A "$UA" "$API/versions?ids=$(jq -rn --arg i "$ids" '$i|@uri')")
 
 found=$(jq length <<<"$versions"); wanted=$(jq length <<<"$ids")
 [[ $found == "$wanted" ]] || { echo "Modrinth knows $found of the $wanted version IDs in mods.txt"; exit 1; }
 
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
-jq --arg name "$PACK_NAME" --arg ver "$PACK_VERSION" --arg mc "$MC_VERSION" --arg nf "$NEOFORGE_VERSION" '{
+jq --arg name "$PACK_NAME" --arg ver "$PACK_VERSION" --arg mc "$MC_VERSION" --arg nf "$NEOFORGE_VERSION" \
+   --argjson sides "$sides" '{
   formatVersion: 1, game: "minecraft", versionId: $ver, name: $name,
-  files: [ .[] | (.files | (map(select(.primary)) + .)[0]) | {
+  files: [ .[] | $sides[.id] as $side | (.files | (map(select(.primary)) + .)[0]) | {
     path: ("mods/" + .filename),
     hashes: { sha1: .hashes.sha1, sha512: .hashes.sha512 },
-    env: { client: "required", server: "required" },
+    env: { client: (if $side == "server" then "unsupported" else "required" end),
+           server: (if $side == "client" then "unsupported" else "required" end) },
     downloads: [ .url ], fileSize: .size } ],
   dependencies: { minecraft: $mc, neoforge: $nf } }' <<<"$versions" > "$work/modrinth.index.json"
 
